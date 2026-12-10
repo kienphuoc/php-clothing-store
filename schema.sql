@@ -1,0 +1,77 @@
+-- Structure only. Import into an empty MySQL 8 database.
+SET NAMES utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `admin` (
+  `ID` varchar(5) NOT NULL,
+  `Name` varchar(255) NOT NULL,
+  `Email` varchar(255) NOT NULL,
+  `Passwd` varchar(255) NOT NULL,
+  `Image` text NOT NULL,
+  `Contact` varchar(255) NOT NULL,
+  `Address` text NOT NULL,
+  `Position` varchar(255) NOT NULL,
+  `About` text NOT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE IF NOT EXISTS `ct_hoadon` (
+  `MA_HD` int NOT NULL,
+  `MA_SP` varchar(10) NOT NULL,
+  `SOLUONG` int NOT NULL,
+  `TONGTIEN` int NOT NULL,
+  PRIMARY KEY (`MA_HD`,`MA_SP`),
+  KEY `FK_SP` (`MA_SP`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE IF NOT EXISTS `hangsx` (
+  `MA_HANGSX` varchar(10) NOT NULL,
+  `TEN_HANGSX` varchar(50) NOT NULL,
+  PRIMARY KEY (`MA_HANGSX`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE IF NOT EXISTS `hoadon` (
+  `MA_HD` int NOT NULL AUTO_INCREMENT,
+  `MA_KH` int NOT NULL,
+  `TONGTIEN` int NOT NULL,
+  `TRANGTHAI` text,
+  PRIMARY KEY (`MA_HD`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE IF NOT EXISTS `kh` (
+  `MA_KH` int NOT NULL AUTO_INCREMENT,
+  `TEN_KH` varchar(50) NOT NULL,
+  `EMAIL` varchar(50) NOT NULL,
+  `MATKHAU` varchar(255) NOT NULL,
+  `DIACHI` varchar(100) DEFAULT NULL,
+  `DIENTHOAI` varchar(10) DEFAULT NULL,
+  `AVATAR` varchar(500) DEFAULT NULL,
+  `TRANGTHAI` varchar(10) DEFAULT NULL,
+  PRIMARY KEY (`MA_KH`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE IF NOT EXISTS `loaisp` (
+  `MA_LOAISP` varchar(10) NOT NULL,
+  `TEN_LOAISP` varchar(50) NOT NULL,
+  PRIMARY KEY (`MA_LOAISP`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE IF NOT EXISTS `sp` (
+  `MA_SP` varchar(10) NOT NULL,
+  `TEN_SP` varchar(50) NOT NULL,
+  `MA_LOAISP` varchar(10) NOT NULL,
+  `MA_HANGSX` varchar(10) NOT NULL,
+  `MIEUTA_SP` text,
+  `HINHANH_SP` text,
+  `GIA` bigint NOT NULL,
+  PRIMARY KEY (`MA_SP`),
+  KEY `MA_LOAISP` (`MA_LOAISP`),
+  KEY `MA_HANGSX` (`MA_HANGSX`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+ALTER TABLE `ct_hoadon`
+  ADD CONSTRAINT `FK_HD` FOREIGN KEY (`MA_HD`) REFERENCES `hoadon` (`MA_HD`),
+  ADD CONSTRAINT `FK_SP` FOREIGN KEY (`MA_SP`) REFERENCES `sp` (`MA_SP`);
+
+ALTER TABLE `sp`
+  ADD CONSTRAINT `sp_ibfk_1` FOREIGN KEY (`MA_LOAISP`) REFERENCES `loaisp` (`MA_LOAISP`),
+  ADD CONSTRAINT `sp_ibfk_2` FOREIGN KEY (`MA_HANGSX`) REFERENCES `hangsx` (`MA_HANGSX`);
